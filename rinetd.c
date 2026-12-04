@@ -1663,9 +1663,18 @@ static int test_net_init(char **argv)
 	lkl_sys_close(sock);
 
     char qdisc_entries[] = "root|fq";
-    //char sysctls[] = "net.core.default_qdisc=fq;net.ipv4.tcp_congestion_control=bbr;net.ipv4.tcp_wmem=4096 16384 60000000";
-    //char sysctls[] = "net.core.default_qdisc=fq_codel;net.ipv4.tcp_congestion_control=TA;net.ipv4.tcp_wmem=4096 16384 60000000";
-    char sysctls[] = "net.ipv4.tcp_wmem=4096 16384 60000000";
+    // char sysctls[] = "net.core.default_qdisc=fq;net.ipv4.tcp_congestion_control=bbr;net.ipv4.tcp_wmem=4096 16384 60000000";
+    // char sysctls[] = "net.core.default_qdisc=fq_codel;net.ipv4.tcp_congestion_control=TA;net.ipv4.tcp_wmem=4096 16384 60000000";
+    // char sysctls[] = "net.ipv4.tcp_wmem=4096 16384 60000000";
+
+	char sysctls[] =
+    "net.core.rmem_max=16777216;"
+    "net.core.wmem_max=16777216;"
+    "net.ipv4.tcp_rmem=4096 87380 16777216;"
+    "net.ipv4.tcp_wmem=4096 65536 16777216;"
+    "net.ipv4.tcp_moderate_rcvbuf=1;"
+    "net.ipv4.tcp_congestion_control=bbr;"
+    "net.core.default_qdisc=fq";
 
 	if (nd_ifindex >= 0)
 		lkl_qdisc_parse_add(nd_ifindex, qdisc_entries);
