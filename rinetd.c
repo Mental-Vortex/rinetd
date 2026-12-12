@@ -1511,7 +1511,7 @@ static int test_net_init(char **argv)
 
 
 	//int offload = strtol("0x8883", NULL, 0);
-    int offload = 0;
+    int offload = 0x8002;
 
 	if (iftype && ifname && (strncmp(iftype, "tap", 3) == 0))
 		nd = lkl_netdev_tap_create(ifname, offload); //backup: 0
